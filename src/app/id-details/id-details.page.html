@@ -1,0 +1,122 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="dismissModal()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Back
+      </ion-button>
+    </ion-buttons>
+    <ion-title>ID Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="editId()">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="id-details-content">
+  <!-- ID Image -->
+  <div class="id-image-container">
+    <img
+      [src]="idData?.imageUrl || '../../assets/id.png'"
+      [alt]="idData?.name"
+      class="id-preview-image"
+    />
+  </div>
+
+  <!-- Status Badge -->
+  <div class="status-badge" [class.expired-badge]="idData?.isExpired">
+    <ion-icon
+      [name]="idData?.isExpired ? 'alert-circle' : 'checkmark-circle'"
+    ></ion-icon>
+    <span>{{idData?.isExpired ? 'Expired' : 'Valid'}}</span>
+  </div>
+
+  <!-- ID Details Card -->
+  <ion-card class="details-card">
+    <ion-card-header>
+      <ion-card-title>{{idData?.name}}</ion-card-title>
+      <ion-card-subtitle>ID Number: {{idData?.number}}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content class="card-content-white">
+      <div class="detail-item">
+        <div class="detail-icon-wrapper">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <div class="detail-info">
+          <label>Full Name</label>
+          <p>{{idData?.holderName}}</p>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon-wrapper">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <div class="detail-info">
+          <label>Date of Birth</label>
+          <p>{{idData?.dateOfBirth | date:'longDate'}}</p>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon-wrapper">
+          <ion-icon name="document-text-outline"></ion-icon>
+        </div>
+        <div class="detail-info">
+          <label>ID Number</label>
+          <p>{{idData?.number}}</p>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon-wrapper">
+          <ion-icon name="download-outline"></ion-icon>
+        </div>
+        <div class="detail-info">
+          <label>Issue Date</label>
+          <p>{{idData?.issueDate | date:'longDate'}}</p>
+        </div>
+      </div>
+
+      <div
+        class="detail-item"
+        *ngIf="idData?.expiryDate"
+        [class.expired-item]="idData?.isExpired"
+      >
+        <div
+          class="detail-icon-wrapper"
+          [class.expired-icon]="idData?.isExpired"
+        >
+          <ion-icon
+            [name]="idData?.isExpired ? 'alert-circle' : 'calendar-clear-outline'"
+          ></ion-icon>
+        </div>
+        <div class="detail-info">
+          <label>Expiry Date</label>
+          <p>{{idData?.expiryDate | date:'longDate'}}</p>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <ion-button expand="block" class="edit-btn" (click)="editId()">
+      <ion-icon name="create-outline" slot="start"></ion-icon>
+      Edit ID
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      color="danger"
+      class="delete-btn"
+      (click)="deleteId()"
+    >
+      <ion-icon name="trash-outline" slot="start"></ion-icon>
+      Delete ID
+    </ion-button>
+  </div>
+</ion-content>

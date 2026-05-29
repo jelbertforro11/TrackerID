@@ -1,0 +1,215 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="settings-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="settings-content">
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <div class="profile-avatar-wrapper">
+      <ion-avatar class="profile-avatar">
+        <img src="../../assets/user1.png" alt="Profile" />
+      </ion-avatar>
+      <div class="profile-status-dot"></div>
+    </div>
+    <h2 class="profile-name">{{profile.name}}</h2>
+    <p class="profile-email">{{profile.email}}</p>
+    <p class="profile-phone">
+      <ion-icon name="call-outline"></ion-icon>
+      {{profile.phone}}
+    </p>
+    <ion-button
+      fill="clear"
+      size="small"
+      class="edit-profile-btn"
+      (click)="editProfile()"
+    >
+      <ion-icon name="create-outline" slot="start"></ion-icon>
+      Edit Profile
+    </ion-button>
+  </div>
+
+  <!-- My IDs Card -->
+  <ion-card class="custom-card ids-card">
+    <ion-card-header>
+      <div class="card-header-row">
+        <ion-icon name="wallet-outline" class="card-header-icon"></ion-icon>
+        <ion-card-title>My IDs</ion-card-title>
+      </div>
+      <ion-button
+        fill="clear"
+        size="small"
+        (click)="viewAllIds()"
+        class="view-link"
+      >
+        View All
+        <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </ion-card-header>
+
+    <ion-list lines="none" class="ids-list">
+      <ion-item (click)="viewId('passport')" button detail="false">
+        <div class="id-icon-circle passport-icon">
+          <ion-icon name="globe-outline"></ion-icon>
+        </div>
+        <ion-label>
+          <h3>Passport</h3>
+          <p>ID: P1234567</p>
+          <p>Expires: Dec 12, 2030</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item (click)="viewId('license')" button detail="false">
+        <div class="id-icon-circle license-icon">
+          <ion-icon name="car-outline"></ion-icon>
+        </div>
+        <ion-label>
+          <h3>Driver's License</h3>
+          <p>ID: D01-23-456789</p>
+          <p>Expires: Mar 05, 2027</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item (click)="viewId('national')" button detail="false">
+        <div class="id-icon-circle national-icon">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <ion-label>
+          <h3>National ID</h3>
+          <p>ID: 1234-5678-9012</p>
+          <p>Status: Active</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item (click)="viewId('student')" button detail="false">
+        <div class="id-icon-circle student-icon">
+          <ion-icon name="school-outline"></ion-icon>
+        </div>
+        <ion-label>
+          <h3>Student ID</h3>
+          <p>School: ABC University</p>
+          <p>Valid Until: SY 2025-2026</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <!-- Settings Card -->
+  <ion-card class="custom-card settings-card">
+    <ion-card-header>
+      <div class="card-header-row">
+        <ion-icon name="settings-outline" class="card-header-icon"></ion-icon>
+        <ion-card-title>Preferences</ion-card-title>
+      </div>
+    </ion-card-header>
+
+    <ion-list lines="none" class="settings-list">
+      <ion-item button (click)="editProfile()" detail="false">
+        <div class="setting-icon-circle">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <ion-label>Edit Profile</ion-label>
+        <ion-icon
+          name="chevron-forward-outline"
+          class="chevron-icon"
+        ></ion-icon>
+      </ion-item>
+
+      <ion-item button (click)="changePassword()" detail="false">
+        <div class="setting-icon-circle">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+        </div>
+        <ion-label>Change Password</ion-label>
+        <ion-icon
+          name="chevron-forward-outline"
+          class="chevron-icon"
+        ></ion-icon>
+      </ion-item>
+
+      <ion-item detail="false">
+        <div class="setting-icon-circle">
+          <ion-icon name="notifications-outline"></ion-icon>
+        </div>
+        <ion-label>Notifications</ion-label>
+        <ion-toggle
+          [(ngModel)]="notificationsOn"
+          (ionChange)="toggleNotifications()"
+          class="custom-toggle"
+        ></ion-toggle>
+      </ion-item>
+
+      <ion-item button (click)="goToPrivacy()" detail="false">
+        <div class="setting-icon-circle">
+          <ion-icon name="shield-outline"></ion-icon>
+        </div>
+        <ion-label>Privacy Policy</ion-label>
+        <ion-icon
+          name="chevron-forward-outline"
+          class="chevron-icon"
+        ></ion-icon>
+      </ion-item>
+
+      <ion-item button (click)="goToAbout()" detail="false">
+        <div class="setting-icon-circle">
+          <ion-icon name="information-circle-outline"></ion-icon>
+        </div>
+        <ion-label>About</ion-label>
+        <ion-icon
+          name="chevron-forward-outline"
+          class="chevron-icon"
+        ></ion-icon>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <!-- Overview Card -->
+  <ion-card class="custom-card overview-card">
+    <ion-card-header>
+      <div class="card-header-row">
+        <ion-icon name="analytics-outline" class="card-header-icon"></ion-icon>
+        <ion-card-title>Overview</ion-card-title>
+      </div>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="overview-grid">
+        <div class="overview-item">
+          <div class="overview-icon total">
+            <ion-icon name="wallet-outline"></ion-icon>
+          </div>
+          <h2>4</h2>
+          <p>Total IDs</p>
+        </div>
+        <div class="overview-divider"></div>
+        <div class="overview-item">
+          <div class="overview-icon warning">
+            <ion-icon name="time-outline"></ion-icon>
+          </div>
+          <h2>1</h2>
+          <p>Expiring Soon</p>
+        </div>
+        <div class="overview-divider"></div>
+        <div class="overview-item">
+          <div class="overview-icon info">
+            <ion-icon name="sync-outline"></ion-icon>
+          </div>
+          <h2>Apr 2026</h2>
+          <p>Last Updated</p>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Logout Button -->
+  <ion-button expand="block" class="logout-btn" (click)="logout()">
+    <ion-icon name="log-out-outline" slot="start"></ion-icon>
+    Logout
+  </ion-button>
+
+  <div class="app-version">
+    <p>IDTracker v1.0.0</p>
+  </div>
+</ion-content>

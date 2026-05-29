@@ -1,0 +1,187 @@
+.id-details-content {
+  --background: var(--tracker-page-gradient);
+}
+
+// ID Image Container
+.id-image-container {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #ffffff;
+  position: relative;
+}
+
+.id-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Status Badge
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 25px;
+  background: #28a745;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  margin: -20px 16px 0;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+
+  ion-icon {
+    font-size: 18px;
+  }
+
+  &.expired-badge {
+    background: #dc3545;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  }
+}
+
+// Details Card
+.details-card {
+  margin: 16px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+ion-card-header {
+  background: #ffffff;
+  color: #222;
+  padding: 24px 20px;
+
+  ion-card-title {
+    color: #222;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  ion-card-subtitle {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+// White Background Card Content - THE FIX
+.card-content-white {
+  background: #ffffff !important;
+  padding: 8px 0 16px 0;
+}
+
+// Custom Detail Items (replacing ion-list/ion-item)
+.detail-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: #fafafa;
+  }
+
+  &.expired-item {
+    .detail-info label,
+    .detail-info p {
+      color: #dc3545;
+    }
+  }
+}
+
+.detail-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--tracker-primary-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 22px;
+    color: var(--tracker-primary);
+  }
+
+  &.expired-icon {
+    background: #fff0f0;
+
+    ion-icon {
+      color: #dc3545;
+    }
+  }
+}
+
+.detail-info {
+  flex: 1;
+
+  label {
+    font-size: 11px;
+    color: #888;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+// Action Buttons
+.action-buttons {
+  padding: 8px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.edit-btn {
+  --border-radius: 16px;
+  --background: var(--tracker-page-gradient);
+  --background-hover: var(--tracker-page-gradient-hover);
+  height: 52px;
+  font-weight: 700;
+  font-size: 16px;
+  --box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    --box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  }
+}
+
+.delete-btn {
+  --border-radius: 16px;
+  height: 52px;
+  font-weight: 700;
+  font-size: 16px;
+  --box-shadow: 0 6px 20px rgba(220, 53, 69, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    --box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3);
+  }
+}

@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" aria-label="Go back">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Add New ID</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="add-id-content">
+  <div class="form-shell">
+    <div class="photo-preview">
+      <img [src]="imageUrl" alt="Selected ID preview" />
+    </div>
+
+    <p class="upload-name" *ngIf="selectedFileName">
+      {{ selectedFileName }}
+    </p>
+
+    <ion-item>
+      <ion-label position="stacked">ID Type:</ion-label>
+      <ion-select [(ngModel)]="idType" placeholder="Select ID Type">
+        <ion-select-option value="drivers-license">Driver's License</ion-select-option>
+        <ion-select-option value="national-id">National ID</ion-select-option>
+        <ion-select-option value="school-id">School ID</ion-select-option>
+        <ion-select-option value="passport">Passport</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Name:</ion-label>
+      <ion-input type="text" [(ngModel)]="name"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">ID Number:</ion-label>
+      <ion-input type="text" [(ngModel)]="idNumber"></ion-input>
+    </ion-item>
+
+    <ion-item *ngIf="!isSchoolIdSelected">
+      <ion-label position="stacked">Expiry Date (optional):</ion-label>
+      <ion-input type="date" [(ngModel)]="expiryDate"></ion-input>
+    </ion-item>
+
+    <input
+      #photoInput
+      class="file-input"
+      type="file"
+      accept="image/*"
+      (change)="onPhotoSelected($event)"
+    />
+
+    <div class="button-group">
+      <ion-button expand="block" color="secondary" (click)="photoInput.click()">
+        <ion-icon name="cloud-upload-outline" slot="start"></ion-icon>
+        Upload ID Photo
+      </ion-button>
+
+      <ion-button expand="block" color="primary" (click)="saveId()">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Save ID
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

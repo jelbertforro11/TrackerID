@@ -1,0 +1,370 @@
+.settings-content {
+  --background: var(--tracker-page-gradient);
+}
+
+.settings-toolbar {
+  --background: var(--tracker-page-gradient);
+  --color: #fff;
+  --border-color: transparent;
+}
+
+.back-btn {
+  --color: var(--tracker-primary);
+}
+
+// Profile Card
+.profile-card {
+  background: var(--tracker-page-gradient);
+  padding: 30px 20px 25px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 60%
+    );
+    animation: rotate 20s linear infinite;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.profile-avatar-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 12px;
+  z-index: 1;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.profile-status-dot {
+  width: 16px;
+  height: 16px;
+  background: #4cd964;
+  border: 3px solid var(--tracker-primary);
+  border-radius: 50%;
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+}
+
+.profile-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.profile-email {
+  font-size: 13px;
+  opacity: 0.9;
+  margin: 0 0 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.profile-phone {
+  font-size: 13px;
+  opacity: 0.9;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+
+  ion-icon {
+    font-size: 16px;
+  }
+}
+
+.edit-profile-btn {
+  --color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  padding: 4px 16px;
+}
+
+// Cards
+.custom-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  margin: 0 16px 16px;
+  overflow: hidden;
+}
+
+ion-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header-icon {
+  font-size: 22px;
+  color: var(--tracker-primary);
+}
+
+ion-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.view-link {
+  --color: var(--tracker-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// ID List
+.ids-list,
+.settings-list {
+  padding: 0;
+}
+
+ion-item {
+  --background: #fff;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --border-color: #f0f0f0;
+  --border-width: 0 0 1px 0;
+  --border-style: solid;
+  color: black;
+
+  &:last-child {
+    --border-width: 0;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 2px;
+  }
+
+  p {
+    font-size: 12px;
+    color: #888;
+    margin: 0;
+  }
+}
+
+.id-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14px;
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.passport-icon {
+  background: rgba(var(--tracker-primary-rgb), 0.1);
+  ion-icon {
+    color: var(--tracker-primary);
+  }
+}
+
+.license-icon {
+  background: rgba(76, 217, 100, 0.1);
+  ion-icon {
+    color: #4cd964;
+  }
+}
+
+.national-icon {
+  background: rgba(255, 193, 7, 0.1);
+  ion-icon {
+    color: #ffc107;
+  }
+}
+
+.student-icon {
+  background: rgba(111, 66, 193, 0.1);
+  ion-icon {
+    color: #6f42c1;
+  }
+}
+
+.setting-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--tracker-primary-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14px;
+  color: var(--tracker-primary);
+
+  ion-icon {
+    font-size: 20px;
+    color: var(--tracker-primary);
+  }
+}
+
+.chevron-icon {
+  font-size: 18px;
+  color: #ccc;
+}
+
+// Toggle
+.custom-toggle {
+  --handle-background: var(--tracker-primary);
+  --background-checked: rgba(var(--tracker-primary-rgb), 0.3);
+  --handle-background-checked: var(--tracker-primary);
+  padding-right: 4px;
+}
+
+// Overview
+.overview-grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.overview-item {
+  text-align: center;
+  flex: 1;
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+    margin: 8px 0 2px;
+  }
+
+  p {
+    font-size: 11px;
+    color: #888;
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+.overview-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+.overview-icon.total {
+  background: rgba(var(--tracker-primary-rgb), 0.1);
+  ion-icon {
+    color: var(--tracker-primary);
+  }
+}
+
+.overview-icon.warning {
+  background: rgba(255, 193, 7, 0.1);
+  ion-icon {
+    color: #ffc107;
+  }
+}
+
+.overview-icon.info {
+  background: rgba(76, 217, 100, 0.1);
+  ion-icon {
+    color: #4cd964;
+  }
+}
+
+.overview-divider {
+  width: 1px;
+  height: 50px;
+  background: #e8e8e8;
+}
+
+// Logout Button
+.logout-btn {
+  --background: #dc3545;
+  --background-hover: #c82333;
+  --background-activated: #bd2130;
+  --border-radius: 16px;
+  --box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3);
+  font-weight: 700;
+  font-size: 16px;
+  height: 52px;
+  margin: 0 16px 16px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    --box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+  }
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+// Version
+.app-version {
+  text-align: center;
+  padding: 8px 0 20px;
+
+  p {
+    font-size: 12px;
+    color: #ccc;
+    margin: 0;
+  }
+}

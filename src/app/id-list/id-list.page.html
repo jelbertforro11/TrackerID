@@ -1,0 +1,133 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="idlist-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My IDs</ion-title>
+    <ion-buttons slot="end">
+      <ion-button
+        class="profile-btn"
+        aria-label="Open profile"
+        (click)="openProfile()"
+      >
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="idlist-content">
+  <!-- Search Bar -->
+  <div class="search-container">
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      placeholder="Search your IDs..."
+      animated
+      class="custom-searchbar"
+      (ionInput)="filterIds()"
+    ></ion-searchbar>
+  </div>
+
+  <!-- Filter Chips -->
+  <div class="filter-chips">
+    <ion-chip
+      [class.active-chip]="activeFilter === 'all'"
+      (click)="setFilter('all')"
+      outline="true"
+    >
+      <ion-icon name="apps-outline"></ion-icon>
+      <ion-label>All</ion-label>
+    </ion-chip>
+    <ion-chip
+      [class.active-chip]="activeFilter === 'active'"
+      (click)="setFilter('active')"
+      outline="true"
+    >
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+      <ion-label>Active</ion-label>
+    </ion-chip>
+    <ion-chip
+      [class.active-chip]="activeFilter === 'expiring'"
+      (click)="setFilter('expiring')"
+      outline="true"
+    >
+      <ion-icon name="time-outline"></ion-icon>
+      <ion-label>Expiring</ion-label>
+    </ion-chip>
+  </div>
+
+  <!-- ID Cards List -->
+  <div class="id-list-container">
+    <div
+      class="id-list-item"
+      *ngFor="let id of filteredIds"
+      (click)="openDetails(id)"
+    >
+      <div class="id-list-image">
+        <img [src]="id.imageUrl || '../../assets/id.png'" [alt]="id.type" />
+      </div>
+
+      <div class="id-list-info">
+        <h3>{{id.type}}</h3>
+        <p class="id-number">{{id.number}}</p>
+        <div class="id-meta" *ngIf="id.expire">
+          <span class="expiry-badge" [class.expired-text]="id.isExpired">
+            <ion-icon name="calendar-outline"></ion-icon>
+            Expires: {{formatExpiryDate(id.expire)}}
+          </span>
+          <span class="expiry-year" *ngIf="getExpiryYear(id.expire) as year">
+            Year: {{year}}
+          </span>
+        </div>
+      </div>
+
+      <div class="id-list-status">
+        <ion-button
+          fill="clear"
+          class="row-action-btn edit-action"
+          aria-label="Edit ID"
+          (click)="editId(id, $event)"
+        >
+          <ion-icon name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button
+          fill="clear"
+          class="row-action-btn delete-action"
+          aria-label="Delete ID"
+          (click)="deleteId(id, $event)"
+        >
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+        <ion-icon
+          *ngIf="id.isExpired"
+          name="close-circle"
+          color="danger"
+          class="status-icon"
+        ></ion-icon>
+        <ion-icon
+          *ngIf="!id.isExpired && id.isExpiringSoon"
+          name="alert-circle"
+          color="warning"
+          class="status-icon"
+        ></ion-icon>
+        <ion-icon
+          *ngIf="!id.isExpired && !id.isExpiringSoon"
+          name="checkmark-circle"
+          color="success"
+          class="status-icon"
+        ></ion-icon>
+        <ion-icon
+          name="chevron-forward-outline"
+          class="chevron-icon"
+        ></ion-icon>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredIds.length === 0">
+      <ion-icon name="document-outline"></ion-icon>
+      <h3>No IDs Found</h3>
+      <p>Try adjusting your search or filter</p>
+    </div>
+  </div>
+</ion-content>

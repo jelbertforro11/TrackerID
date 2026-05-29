@@ -1,20 +1,297 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-menu side="start" menuId="mainMenu" contentId="mainContent">
+  <ion-header class="ion-no-border">
+    <ion-toolbar class="menu-toolbar">
+      <ion-title>Menu</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content class="menu-content">
+    <!-- User Profile Section -->
+    <div
+      class="sidebar-profile"
+      role="button"
+      tabindex="0"
+      (click)="openProfile()"
+      (keydown.enter)="openProfile()"
+      (keydown.space)="openProfile()"
+    >
+      <div class="sidebar-avatar-ring">
+        <ion-avatar class="sidebar-avatar">
+          <img src="../../assets/user1.png" alt="Profile" />
+        </ion-avatar>
+        <div class="online-indicator"></div>
+      </div>
+      <h3 class="sidebar-name">Jelbert Forro</h3>
+      <p class="sidebar-email">jelbert.forro &#64;email.com</p>
+      <div class="sidebar-plan-badge">
+        <ion-icon name="diamond-outline"></ion-icon>
+        <span>Premium User</span>
+      </div>
+    </div>
+
+    <ion-list class="sidebar-menu">
+      <ion-item-group>
+        <div class="menu-label">MAIN NAVIGATION</div>
+
+        <!-- Home - using navigateByUrl method -->
+        <ion-item
+          button
+          detail="false"
+          class="sidebar-item active"
+          lines="none"
+          (click)="navigateTo('/home')"
+        >
+          <div class="sidebar-item-icon home-icon">
+            <ion-icon name="home-outline"></ion-icon>
+          </div>
+          <ion-label>Home</ion-label>
+          <ion-badge class="menu-badge">4</ion-badge>
+        </ion-item>
+
+        <!-- ID List - using navigateByUrl method -->
+        <ion-item
+          button
+          detail="false"
+          class="sidebar-item"
+          lines="none"
+          (click)="navigateTo('/id-list')"
+        >
+          <div class="sidebar-item-icon list-icon">
+            <ion-icon name="list-outline"></ion-icon>
+          </div>
+          <ion-label>ID List</ion-label>
+        </ion-item>
+
+        <!-- Settings - using navigateByUrl method -->
+        <ion-item
+          button
+          detail="false"
+          class="sidebar-item"
+          lines="none"
+          (click)="navigateTo('/settings')"
+        >
+          <div class="sidebar-item-icon settings-icon">
+            <ion-icon name="settings-outline"></ion-icon>
+          </div>
+          <ion-label>Settings</ion-label>
+        </ion-item>
+      </ion-item-group>
+
+      <ion-item-group>
+        <div class="menu-label">ACCOUNT</div>
+
+        <ion-item
+          button
+          detail="false"
+          class="sidebar-item logout-item"
+          lines="none"
+          (click)="logout()"
+        >
+          <div class="sidebar-item-icon logout-icon-bg">
+            <ion-icon name="log-out-outline"></ion-icon>
+          </div>
+          <ion-label>Logout</ion-label>
+        </ion-item>
+      </ion-item-group>
+    </ion-list>
+
+    <div class="sidebar-footer">
+      <p>IDTracker v1.0.0</p>
+    </div>
+  </ion-content>
+</ion-menu>
+
+<ion-header class="ion-no-border">
+  <ion-toolbar class="main-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button class="custom-menu-btn"></ion-menu-button>
+    </ion-buttons>
     <ion-title>
-      Blank
+      <div class="header-brand">
+        <div class="header-logo">
+          <ion-icon name="finger-print-outline"></ion-icon>
+        </div>
+        <span class="header-title-text">IDTracker</span>
+      </div>
     </ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="notification-btn" (click)="openNotifications()">
+        <ion-icon name="notifications-outline"></ion-icon>
+        <div class="notif-badge" *ngIf="notificationCount > 0">
+          {{notificationCount}}
+        </div>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content id="mainContent" class="home-content">
+  <!-- Welcome Card -->
+  <div class="welcome-card">
+    <div class="welcome-card-content">
+      <div class="welcome-left">
+        <div class="greeting-badge">
+          <ion-icon name="sunny-outline"></ion-icon>
+          <span>Good Morning</span>
+        </div>
+        <h1>Jelbert Forrot 👋</h1>
+        <p>Your digital wallet is secure & ready</p>
+      </div>
+      <div class="welcome-right">
+        <div
+          class="welcome-avatar-wrapper"
+          role="button"
+          tabindex="0"
+          aria-label="Open profile"
+          (click)="openProfile()"
+          (keydown.enter)="openProfile()"
+          (keydown.space)="openProfile()"
+        >
+          <img
+            src="../../assets/user1.png"
+            alt="Jelbert Forrot"
+            class="welcome-img"
+          />
+          <div class="avatar-status"></div>
+        </div>
+      </div>
+    </div>
+    <div class="welcome-wave">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path
+          d="M0,60 C360,120 720,0 1440,60 L1440,120 L0,120 Z"
+          fill="rgba(255,255,255,0.1)"
+        ></path>
+      </svg>
+    </div>
+  </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- Stats Row -->
+  <div class="stats-container">
+    <div
+      class="stat-box total-stat"
+      role="button"
+      tabindex="0"
+      [class.selected-stat]="currentFilter === 'all'"
+      (click)="filterCards('all')"
+      (keydown.enter)="filterCards('all')"
+      (keydown.space)="filterCards('all')"
+    >
+      <div class="stat-icon-circle">
+        <ion-icon name="wallet-outline"></ion-icon>
+      </div>
+      <div class="stat-info">
+        <span class="stat-number">{{idCards.length}}</span>
+        <span class="stat-label">Total IDs</span>
+      </div>
+    </div>
+    <div
+      class="stat-box active-stat"
+      role="button"
+      tabindex="0"
+      [class.selected-stat]="currentFilter === 'active'"
+      (click)="filterCards('active')"
+      (keydown.enter)="filterCards('active')"
+      (keydown.space)="filterCards('active')"
+    >
+      <div class="stat-icon-circle">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </div>
+      <div class="stat-info">
+        <span class="stat-number">{{activeCount}}</span>
+        <span class="stat-label">Active</span>
+      </div>
+    </div>
+    <div
+      class="stat-box warning-stat"
+      role="button"
+      tabindex="0"
+      [class.selected-stat]="currentFilter === 'expiring'"
+      (click)="filterCards('expiring')"
+      (keydown.enter)="filterCards('expiring')"
+      (keydown.space)="filterCards('expiring')"
+    >
+      <div class="stat-icon-circle">
+        <ion-icon name="time-outline"></ion-icon>
+      </div>
+      <div class="stat-info">
+        <span class="stat-number">{{expiringCount}}</span>
+        <span class="stat-label">Expiring</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Title -->
+  <div class="cards-header">
+    <div class="cards-header-left">
+      <h3>My ID Cards</h3>
+      <span class="cards-count">{{filteredCards.length}} cards</span>
+    </div>
+    <ion-button
+      fill="clear"
+      size="small"
+      (click)="viewAllIds()"
+      class="view-link"
+    >
+      View All
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- ID Cards Grid -->
+  <div class="id-cards-grid">
+    <div
+      class="id-card-item"
+      *ngFor="let id of filteredCards"
+      (click)="openIdDetails(id)"
+      [class.expiring-card]="id.isExpiringSoon"
+      [class.expired-card]="id.isExpired"
+    >
+      <div class="card-status-badge" *ngIf="id.isExpiringSoon && !id.isExpired">
+        <ion-icon name="alert-circle"></ion-icon>
+        <span>Expiring</span>
+      </div>
+      <div class="card-status-badge expired-badge" *ngIf="id.isExpired">
+        <ion-icon name="close-circle"></ion-icon>
+        <span>Expired</span>
+      </div>
+
+      <div class="card-image-container">
+        <img
+          [src]="id.imageUrl || '../../assets/id.png'"
+          [alt]="id.name"
+          class="card-id-img"
+        />
+        <div class="card-overlay">
+          <ion-icon name="eye-outline"></ion-icon>
+          <span>View Details</span>
+        </div>
+      </div>
+
+      <div class="card-info">
+        <div class="card-type-icon">
+          <ion-icon [name]="id.icon"></ion-icon>
+        </div>
+        <div class="card-details">
+          <h4>{{id.name}}</h4>
+          <p>{{id.number}}</p>
+        </div>
+        <div
+          class="card-expiry"
+          *ngIf="id.expiryDate"
+          [class.text-danger]="id.isExpired"
+        >
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>{{id.expiryDate | date:'MMM yy'}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Button -->
+  <div class="add-button-container">
+    <ion-button expand="block" class="add-card-btn" (click)="openAddNewId()">
+      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+      Add New ID Card
+    </ion-button>
   </div>
 </ion-content>

@@ -1,2 +1,24 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+:root {
+  --tracker-primary: #3880ff;
+  --tracker-primary-rgb: 56, 128, 255;
+  --tracker-primary-dark: #3171e0;
+  --tracker-primary-darker: #285db8;
+  --tracker-primary-tint: #f0f5ff;
+  --tracker-primary-soft: #e8f1ff;
+  --tracker-primary-soft-strong: #d6e6ff;
+  --tracker-primary-soft-active: #dceaff;
+  --tracker-primary-border: #b9d0ff;
+  --tracker-accent: #3880ff;
+  --tracker-page-gradient: linear-gradient(135deg, #3880ff 0%, #4f9dff 100%);
+  --tracker-page-gradient-hover: linear-gradient(135deg, #3171e0 0%, #3880ff 100%);
+
+  --ion-color-primary: var(--tracker-primary);
+  --ion-color-primary-rgb: var(--tracker-primary-rgb);
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--tracker-primary-dark);
+  --ion-color-primary-tint: #4c8dff;
+}

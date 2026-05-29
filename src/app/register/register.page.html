@@ -1,0 +1,163 @@
+<ion-content class="register-page">
+  <div class="register-container">
+    <!-- Logo Placeholder -->
+    <div class="logo-container">
+      <img
+        src="../../assets/logo.png"
+        alt="IDTracker Logo"
+        class="logo-img"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="logo-fallback">
+        <ion-icon name="finger-print-outline"></ion-icon>
+      </div>
+    </div>
+
+    <h1 class="header-title">Create Account</h1>
+    <p class="subtitle">Secure Your ID Now</p>
+
+    <!-- Full Name Input -->
+    <ion-item lines="none" class="input-item">
+      <ion-icon
+        name="person-outline"
+        slot="start"
+        class="input-icon"
+      ></ion-icon>
+      <ion-input
+        type="text"
+        placeholder="Full Name"
+        [(ngModel)]="fullName"
+      ></ion-input>
+    </ion-item>
+
+    <!-- Email Input -->
+    <ion-item lines="none" class="input-item">
+      <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+      <ion-input
+        type="email"
+        placeholder="Email Address"
+        [(ngModel)]="email"
+      ></ion-input>
+    </ion-item>
+
+    <!-- Password Input -->
+    <ion-item lines="none" class="input-item password-item">
+      <ion-icon
+        name="lock-closed-outline"
+        slot="start"
+        class="input-icon"
+      ></ion-icon>
+      <ion-input
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Password"
+        [(ngModel)]="password"
+      ></ion-input>
+      <ion-icon
+        slot="end"
+        class="toggle-icon"
+        [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+        (click)="togglePassword()"
+      ></ion-icon>
+    </ion-item>
+
+    <!-- Confirm Password Input -->
+    <ion-item lines="none" class="input-item password-item">
+      <ion-icon
+        name="lock-closed-outline"
+        slot="start"
+        class="input-icon"
+      ></ion-icon>
+      <ion-input
+        [type]="showConfirmPassword ? 'text' : 'password'"
+        placeholder="Confirm Password"
+        [(ngModel)]="confirmPassword"
+      ></ion-input>
+      <ion-icon
+        slot="end"
+        class="toggle-icon"
+        [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+        (click)="toggleConfirmPassword()"
+      ></ion-icon>
+    </ion-item>
+
+    <!-- Password Requirements -->
+    <div class="password-requirements">
+      <div class="requirement" [class.met]="password.length >= 8">
+        <ion-icon
+          [name]="password.length >= 8 ? 'checkmark-circle' : 'ellipse-outline'"
+        ></ion-icon>
+        <span>At least 8 characters</span>
+      </div>
+      <div class="requirement" [class.met]="hasUpperCase">
+        <ion-icon
+          [name]="hasUpperCase ? 'checkmark-circle' : 'ellipse-outline'"
+        ></ion-icon>
+        <span>One uppercase letter</span>
+      </div>
+      <div class="requirement" [class.met]="hasNumber">
+        <ion-icon
+          [name]="hasNumber ? 'checkmark-circle' : 'ellipse-outline'"
+        ></ion-icon>
+        <span>One number</span>
+      </div>
+    </div>
+
+    <!-- Terms and Conditions -->
+    <ion-item lines="none" class="terms-item">
+      <ion-checkbox slot="start" [(ngModel)]="agreeToTerms"></ion-checkbox>
+      <ion-label class="terms-label">
+        I agree to the
+        <a (click)="goToTerms()">Terms of Service</a>
+        and
+        <a (click)="goToPrivacy()">Privacy Policy</a>
+      </ion-label>
+    </ion-item>
+
+    <!-- Create Account Button -->
+    <ion-button expand="block" class="create-btn" (click)="createAccount()">
+      <ion-icon name="person-add-outline" slot="start"></ion-icon>
+      Create Account
+    </ion-button>
+
+    <!-- Divider -->
+    <div class="divider">
+      <span class="divider-line"></span>
+      <span class="divider-text">or sign up with</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- Social Login Buttons -->
+    <div class="social-buttons">
+      <ion-button
+        fill="outline"
+        class="social-btn google-btn"
+        aria-label="Sign up with Google"
+        (click)="signUpWithGoogle()"
+      >
+        <ion-icon name="logo-google"></ion-icon>
+      </ion-button>
+      <ion-button
+        fill="outline"
+        class="social-btn apple-btn"
+        aria-label="Sign up with Apple"
+        (click)="signUpWithApple()"
+      >
+        <ion-icon name="logo-apple"></ion-icon>
+      </ion-button>
+      <ion-button
+        fill="outline"
+        class="social-btn facebook-btn"
+        aria-label="Sign up with Facebook"
+        (click)="signUpWithFacebook()"
+      >
+        <ion-icon name="logo-facebook"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Sign In Link -->
+    <div class="signin-container">
+      <span class="signin-text">Already have an account? </span>
+      <a class="signin-link" (click)="goToLogin()">Sign In</a>
+    </div>
+  </div>
+</ion-content>
